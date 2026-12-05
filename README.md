@@ -29,3 +29,7 @@ As fotos ficam em `assets/img/` e precisam estar em **.webp** com nome em minús
 Fotos, vídeo e textos © Michelle Fracaro e fotógrafos creditados no Instagram; não reutilizar. Código e 3D por Lucas Leria.
 
 Sem licença: todo o conteúdo é reservado.
+
+---
+
+Se este projeto te ajuda, você pode apoiar com um café: [buymeacoffee.com/lucasleria](https://buymeacoffee.com/lucasleria)
