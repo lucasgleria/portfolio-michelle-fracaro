@@ -42,15 +42,13 @@ Ela respondeu às perguntas em 22/11/2026, mandou material e o currículo em 23/
 
 - **Figurino (13/12):** "Modelo: Simone Ekizian" entrou no crédito de Ele me bebeu. No áudio ela falou só "Simone" e disse que procura o nome certo depois; a mensagem escrita trouxe o sobrenome.
 
+- **Segundo editorial (13/12):** vira um card novo, o primeiro da fila (do mais novo ao mais antigo), com título "Editorial TGI" (transcrição do áudio, confirmar). O card do TCC fica como está. Ficha própria: fotografia Roseli Fracaro; modelos a amiga (@bafiuza, grafia do nome a confirmar) e Michelle Fracaro (@milulumii_); sem a linha de Orientação. Fotos dos posts Dgz1yxRpTN_, Dgz1zfCpROK e Dgz1zPLJag8, a critério nosso (podem entrar todas). **Falta baixar as fotos:** o instaloader não consegue sem login.
+
 ## Esperando material dela
 
 - **Segundo ensaio (8/12):** ela posta até 10/12 e manda depois.
-- **Em movimento (25/11, por áudio):** ela quer a seção de volta (as peças no corpo, em vídeo). Manda fotos e vídeos novos depois de 8/12. Quando chegarem, a seção volta entre Coleções e Bastidores, e o teste que hoje exige que ela não exista (`tests/movimento-conquistas.test.mjs`) muda junto.
+- **Em movimento: dispensada (13/12).** Ela não conseguiu as gravações do desfile e não gravou as peças no corpo, então a seção fica de fora. O teste `tests/movimento-conquistas.test.mjs` segue exigindo que ela não exista.
 - **Anel Agulha (23/11):** os dois reels do anel de 2026 entraram como vídeo no projeto "Anel Agulha". O nome é meu (a ponta do anel faz um olho de agulha, e a faixa enrolada lembra a linha); confirmar com ela ou trocar. Sem link do Instagram, porque ainda não temos os links dos reels (Df5gnsRsSON e Df5gdOGsbd6 não baixam sem login). Em 25/11 o título do card foi reduzido para caber inteiro.
-
-- **Ficha técnica nova do TCC (13/12):** ela mandou fotografia de @roselidemoraisfracaro, modelos @bafiuza e @milulumii_ e orientação de quatro perfis, o que diverge do site (fotografia Michelle; modelos Alice Azevedo e Juliana Martins). Não aplicada até ela confirmar.
-- **Três posts novos** (Dgz1yxRpTN_, Dgz1zfCpROK, Dgz1zPLJag8): falta saber onde entram (card do TCC ou ensaio novo).
-- **Em movimento:** ela disse que não há mais nada a editar; confirmar se a seção foi dispensada.
 
 ## Ainda sem resposta clara
 
