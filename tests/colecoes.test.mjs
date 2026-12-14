@@ -56,7 +56,7 @@ test('as três Conexões dizem o semestre, e os créditos pedidos aparecem', () 
   const metas = [...secao('colecoes').matchAll(/<p class="meta"><span>(.*?)<\/span>/g)].map(m => m[1]);
   assert.deepEqual(metas.slice(2, 5), ['Editorial do 3º semestre', 'Coleção do 4º semestre', 'Coleção do 5º semestre']);
   assert.match(dialogo('projeto-icesp'), /Amanda Ramalho e Luie Grotkowsky/);
-  assert.match(dialogo('projeto-ele-me-bebeu'), /Fotografia: Rogério Affonso/);
+  assert.match(dialogo('projeto-ele-me-bebeu'), /Fotografia: Rogério Affonso<br>Modelo: Simone&nbsp;Ekizian/);
   assert.match(dialogo('projeto-editorial'), /Amanda Pereira e Rafaela Martelli/);
   assert.match(dialogo('projeto-revelarsp'), /Fotos: Debby Gram/);
   assert.match(dialogo('projeto-da-ausencia-a-presenca'), /fotografia: Michelle&nbsp;Fracaro<br>Modelos: Alice&nbsp;Azevedo e Juliana&nbsp;Martins/);
