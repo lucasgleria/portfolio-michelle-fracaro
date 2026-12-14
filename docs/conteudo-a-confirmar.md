@@ -42,7 +42,8 @@ Ela respondeu às perguntas em 22/11/2026, mandou material e o currículo em 23/
 
 - **Figurino (13/12):** "Modelo: Simone Ekizian" entrou no crédito de Ele me bebeu. No áudio ela falou só "Simone" e disse que procura o nome certo depois; a mensagem escrita trouxe o sobrenome.
 
-- **Segundo editorial (13/12):** vira um card novo, o primeiro da fila (do mais novo ao mais antigo), com título "Editorial TGI" (transcrição do áudio, confirmar). O card do TCC fica como está. Ficha própria: fotografia Roseli Fracaro; modelos a amiga (@bafiuza, grafia do nome a confirmar) e Michelle Fracaro (@milulumii_); sem a linha de Orientação. Fotos dos posts Dgz1yxRpTN_, Dgz1zfCpROK e Dgz1zPLJag8, a critério nosso (podem entrar todas). **Falta baixar as fotos:** o instaloader não consegue sem login.
+- **Editorial - TGI (13/12):** card novo, o primeiro do varal (do mais novo ao mais antigo), com as 21 fotos dos posts Dgz1yxRpTN_, Dgz1zfCpROK e Dgz1zPLJag8, ano 2026 e título confirmados por ela. Ficha própria: criação, modelagem, confecção, styling, calçados e beleza de Michelle Fracaro; fotografia de Roseli Fracaro; modelos Bárbara Fiuza e Michelle Fracaro; sem a linha de Orientação. O link leva ao post Dgz1yxRpTN_. O card do TCC ficou como estava.
+- **Ícone da aba e WhatsApp (13/12):** o ícone é o rosto dela (foto fav.ico enviada por ela, recortada em quadrado) e o WhatsApp +55 11 99164-8956 entrou em Contato, com link wa.me.
 
 ## Esperando material dela
 

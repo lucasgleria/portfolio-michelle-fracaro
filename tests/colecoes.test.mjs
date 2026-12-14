@@ -2,20 +2,20 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { secao, tags, dialogo } from './pagina.mjs';
 
-const TITULOS = ['Da Ausência à Presença', 'Rebel Noise', 'Conexões', 'Conexões', 'Conexões', 'Projeto ICESP',
+const TITULOS = ['Editorial - TGI', 'Da Ausência à Presença', 'Rebel Noise', 'Conexões', 'Conexões', 'Conexões', 'Projeto ICESP',
                  'Ele me bebeu', 'Editorial Códigos', 'RevelarSP', 'Anel Agulha', 'Anel Conexões', 'Anel Paralelo'];
-const SLUGS = ['da-ausencia-a-presenca', 'rebel-noise', 'conexoes-3-semestre', 'conexoes-4-semestre',
+const SLUGS = ['editorial-tgi', 'da-ausencia-a-presenca', 'rebel-noise', 'conexoes-3-semestre', 'conexoes-4-semestre',
                'conexoes-5-semestre', 'icesp', 'ele-me-bebeu', 'editorial', 'revelarsp', 'anel-agulha', 'anel-conexoes',
                'anel-paralelo'];
 // o Anel Conexões (2024) leva ao reel do processo, como ela pediu
-const POSTS = ['p/DgKgFF-pcSx', 'p/DSTcjAMj4sw', 'p/C-TDYQsPifA', 'p/DCzD9RwuH1y', 'p/DLRDi6Guk3h', 'p/C-S3kVzu9cL',
+const POSTS = ['p/Dgz1yxRpTN_', 'p/DgKgFF-pcSx', 'p/DSTcjAMj4sw', 'p/C-TDYQsPifA', 'p/DCzD9RwuH1y', 'p/DLRDi6Guk3h', 'p/C-S3kVzu9cL',
                'p/C-S3_S5usYF', 'p/DHVnm1KRWLC', 'p/C-S0mEWOPK_', null, 'reel/DAWxDzBB_Sx', 'p/DDM352pu8ma'];
 const ROTULOS = TITULOS.map((t, i) => SLUGS[i].startsWith('conexoes-') ? `${t}, ${SLUGS[i][9]}º semestre` : t);
 
-test('doze projetos no varal, na ordem combinada', () => {
+test('treze projetos no varal, na ordem combinada', () => {
   const s = secao('colecoes');
   assert.deepEqual([...s.matchAll(/<h3[^>]*>(.*?)<\/h3>/g)].map(m => m[1]), TITULOS);
-  assert.equal(tags('img', s)[0].src, 'assets/img/tgi-editorial-1.webp');
+  assert.equal(tags('img', s)[0].src, 'assets/img/editorial-tgi-01.webp');
   assert.doesNotMatch(s, /class="foto f-/);
 });
 
@@ -54,7 +54,7 @@ test('cada projeto aberto tem título, mais fotos e o post certo', () => {
 
 test('as três Conexões dizem o semestre, e os créditos pedidos aparecem', () => {
   const metas = [...secao('colecoes').matchAll(/<p class="meta"><span>(.*?)<\/span>/g)].map(m => m[1]);
-  assert.deepEqual(metas.slice(2, 5), ['Editorial do 3º semestre', 'Coleção do 4º semestre', 'Coleção do 5º semestre']);
+  assert.deepEqual(metas.slice(3, 6), ['Editorial do 3º semestre', 'Coleção do 4º semestre', 'Coleção do 5º semestre']);
   assert.match(dialogo('projeto-icesp'), /Amanda Ramalho e Luie Grotkowsky/);
   assert.match(dialogo('projeto-ele-me-bebeu'), /Fotografia: Rogério Affonso<br>Modelo: Simone&nbsp;Ekizian/);
   assert.match(dialogo('projeto-editorial'), /Amanda Pereira e Rafaela Martelli/);
@@ -65,7 +65,12 @@ test('as três Conexões dizem o semestre, e os créditos pedidos aparecem', () 
 
 test('capas e ordens de fotos pedidas por ela', () => {
   const capas = tags('img', secao('colecoes')).map(a => a.src);
-  assert.equal(capas[1], 'assets/img/rebel-noise-4.webp');
+  assert.equal(capas[2], 'assets/img/rebel-noise-4.webp');
+  // Editorial - TGI: as 21 fotos dos três posts, na ordem dos posts
+  assert.deepEqual(tags('img', dialogo('projeto-editorial-tgi')).map(a => a.src.slice(11)),
+    Array.from({ length: 21 }, (_, i) => `editorial-tgi-${String(i + 1).padStart(2, '0')}.webp`));
+  assert.match(dialogo('projeto-editorial-tgi'), /Fotografia: Roseli&nbsp;Fracaro<br>Modelos: Bárbara&nbsp;Fiuza e Michelle&nbsp;Fracaro/);
+  assert.doesNotMatch(dialogo('projeto-editorial-tgi'), /Orientação/);
   // TCC: o editorial novo primeiro (fundo azul, depois vinho) e as três pranchas de croquis (12 looks) no fim
   assert.deepEqual(tags('img', dialogo('projeto-da-ausencia-a-presenca')).map(a => a.src.slice(11)),
     [1, 2, 3, 4, 5, 6, 7, 8].map(n => `tgi-editorial-${n}.webp`).concat([1, 2, 3].map(n => `tgi-croquis-${n}.webp`)));

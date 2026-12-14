@@ -33,6 +33,14 @@ test('prévia do link (WhatsApp e redes) aponta para a imagem certa no endereço
   assert.equal(meta('og:image:height'), '630');
 });
 
-test('a aba tem ícone, sem pedir favicon.ico ao servidor', () => {
-  assert.match(html, /<link rel="icon" href="data:image\/svg\+xml,/);
+test('a aba tem o ícone com o rosto da Michelle, e os arquivos vão no build', () => {
+  for (const a of ['favicon.ico', 'favicon-32.png', 'apple-touch-icon.png']) {
+    assert.ok(existe('assets/img/' + a), a);
+    assert.ok(html.includes('assets/img/' + a), a);
+  }
+});
+
+test('o Contato tem o WhatsApp dela', () => {
+  assert.match(html, /href="https:\/\/wa\.me\/5511991648956"/);
+  assert.match(html, /\+55&nbsp;11&nbsp;99164-8956/);
 });
