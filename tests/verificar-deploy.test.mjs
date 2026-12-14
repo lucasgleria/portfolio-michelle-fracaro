@@ -9,6 +9,7 @@ const TIPOS = { webp: 'image/webp', mp4: 'video/mp4', jpg: 'image/jpeg' };
 // fetch falso: responde a partir de um mapa {caminho: resposta}; o que não está no mapa é 404
 function falso(sobrescritas = {}) {
   const mapa = { '': { status: 200, type: 'text/html; charset=utf-8', body: html } };
+  for (const p of ['termos.html', 'privacidade.html']) mapa[p] = { status: 200, type: 'text/html; charset=utf-8', body: '' };
   for (const s of [...tags('img'), ...tags('video')].flatMap(a => [a.src, a.poster]).filter(Boolean).concat('assets/img/og-michelle-fracaro.jpg'))
     mapa[s] = { status: 200, type: TIPOS[s.split('.').pop()], body: '' };
   Object.assign(mapa, sobrescritas);
@@ -46,10 +47,15 @@ test('falha se redirecionar para login', async () => {
   assert.ok(f.length > 0);
 });
 
-test('falha se prévia sem noindex', async () => {
-  const semNoindex = html.replace('<meta name="robots" content="noindex">', '');
-  const f = await verificar(BASE, falso({ '': { status: 200, type: 'text/html', body: semNoindex } }));
+test('falha se a versão final tiver noindex', async () => {
+  const comNoindex = html.replace('<head>', '<head>\n<meta name="robots" content="noindex">');
+  const f = await verificar(BASE, falso({ '': { status: 200, type: 'text/html', body: comNoindex } }));
   assert.ok(f.some(x => /noindex/.test(x)));
+});
+
+test('falha se uma página legal não estiver no ar', async () => {
+  const f = await verificar(BASE, falso({ 'privacidade.html': { status: 404 } }));
+  assert.ok(f.some(x => x.includes('privacidade.html')));
 });
 
 test('aceita a base com barra no final', async () => assert.deepEqual(await verificar(BASE + '/', falso()), []));

@@ -32,9 +32,9 @@ test('cada projeto aberto tem título, mais fotos e o post certo', () => {
     const d = dialogo(`projeto-${slug}`);
     assert.match(d, new RegExp(`<h2[^>]*>${TITULOS[i]}</h2>`));
     if (!POSTS[i]) {
-      // o anel de 2026 é só vídeo e não tem post único para linkar
+      // o anel de 2026 é só vídeo: em vez de um post, leva aos dois reels
       assert.deepEqual(tags('video', d).map(v => v.src), ['assets/video/anel-reel.mp4', 'assets/video/anel-processo.mp4']);
-      assert.equal(tags('a', d).length, 0);
+      assert.deepEqual(tags('a', d).map(a => a.href), ['https://www.instagram.com/reel/Df5gnsRsSON/', 'https://www.instagram.com/reel/Df5gdOGsbd6/']);
       assert.ok(tags('button', d).some(b => 'data-fecha' in b));
       return;
     }

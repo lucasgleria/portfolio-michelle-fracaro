@@ -5,9 +5,10 @@ import { html, existe } from './pagina.mjs';
 
 const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
 
-test('noindex existe se e somente se o selo de prévia existe', () => {
-  assert.equal(/<meta name="robots" content="noindex">/.test(html), /class="previa"/.test(html));
-  assert.match(html, /class="previa"/); // por enquanto ainda é prévia
+test('versão final: sem selo de prévia, sem noindex e sem aviso de texto provisório', () => {
+  assert.doesNotMatch(html, /class="previa"/);
+  assert.doesNotMatch(html, /<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(html, /[Pp]révia|provisóri/);
 });
 
 test('descrição para buscadores e compartilhamento', () => {
@@ -18,7 +19,7 @@ test('build roda os testes antes e publica só o site', () => {
   assert.equal(vercel.outputDirectory, 'public');
   assert.match(vercel.buildCommand, /^node --test "tests\/\*\.test\.mjs" && /);
   assert.equal(vercel.buildCommand.split(' && ').slice(1).join(' && '),
-    'rm -rf public && mkdir public && cp -r index.html assets public/');
+    'rm -rf public && mkdir public && cp -r index.html termos.html privacidade.html assets public/');
 });
 
 test('prévia do link (WhatsApp e redes) aponta para a imagem certa no endereço da demo', () => {
@@ -41,6 +42,7 @@ test('a aba tem o ícone com o rosto da Michelle, e os arquivos vão no build', 
 });
 
 test('o Contato tem o WhatsApp dela', () => {
-  assert.match(html, /href="https:\/\/wa\.me\/5511991648956"/);
-  assert.match(html, /\+55&nbsp;11&nbsp;99164-8956/);
+  assert.match(html, /href="https:\/\/wa\.me\/5511991648956\?text=/);
+  // o botão chama para a conversa sem mostrar o número escrito
+  assert.doesNotMatch(html, /99164-8956/);
 });

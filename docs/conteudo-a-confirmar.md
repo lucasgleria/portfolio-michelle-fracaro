@@ -43,16 +43,22 @@ Ela respondeu às perguntas em 22/11/2026, mandou material e o currículo em 23/
 - **Figurino (13/12):** "Modelo: Simone Ekizian" entrou no crédito de Ele me bebeu. No áudio ela falou só "Simone" e disse que procura o nome certo depois; a mensagem escrita trouxe o sobrenome.
 
 - **Editorial - TGI (13/12):** card novo, o primeiro do varal (do mais novo ao mais antigo), com as 21 fotos dos posts Dgz1yxRpTN_, Dgz1zfCpROK e Dgz1zPLJag8, ano 2026 e título confirmados por ela. Ficha própria: criação, modelagem, confecção, styling, calçados e beleza de Michelle Fracaro; fotografia de Roseli Fracaro; modelos Bárbara Fiuza e Michelle Fracaro; sem a linha de Orientação. O link leva ao post Dgz1yxRpTN_. O card do TCC ficou como estava.
+- **Decisões de 14/12, rumo à versão final:**
+  - **Anel Agulha:** o nome fica. Os dois reels (Df5gnsRsSON e Df5gdOGsbd6) entram como links em texto no projeto, sem baixar.
+  - **Cartela de Programas:** fica como está, com os níveis do currículo à mostra.
+  - **Varal e manequim com saia de tule:** ficam como estão.
+  - **Contato sem formulário:** quatro botões que abrem a conversa. WhatsApp e e-mail já vêm com a mensagem pronta ("Olá, Michelle! Vi seu portfólio e gostaria de conversar com você."; o e-mail tem o assunto "Contato pelo portfólio"). Instagram e LinkedIn abrem o perfil, porque não aceitam mensagem pré-preenchida pelo link. LinkedIn: linkedin.com/in/michelle-de-morais-fracaro-115aab20b.
+  - **Termos e privacidade:** páginas próprias (termos.html e privacidade.html), linkadas no rodapé, sem modal de aceite, porque o site não grava nada no navegador. Controlador e contato: Lucas Gomes Leria, suporte-portfolio-michelle-fracaro@googlegroups.com. Foro em São Paulo. Os termos proíbem usar o conteúdo para treinar IA.
+  - **Crédito do desenvolvedor:** "Lucas Leria" no rodapé leva ao LinkedIn dele e brilha ao passar o mouse; ela concordou.
+  - **Versão final:** saíram o selo "prévia" do topo, o aviso de textos provisórios do rodapé e o noindex.
 - **Ícone da aba e WhatsApp (13/12):** o ícone é o rosto dela (foto fav.ico enviada por ela, recortada em quadrado) e o WhatsApp +55 11 99164-8956 entrou em Contato, com link wa.me.
 
 ## Esperando material dela
 
-- **Segundo ensaio (8/12):** ela posta até 10/12 e manda depois.
+Nada no momento. O segundo ensaio (8/12) chegou e virou o card Editorial - TGI.
+
 - **Em movimento: dispensada (13/12).** Ela não conseguiu as gravações do desfile e não gravou as peças no corpo, então a seção fica de fora. O teste `tests/movimento-conquistas.test.mjs` segue exigindo que ela não exista.
-- **Anel Agulha (23/11):** os dois reels do anel de 2026 entraram como vídeo no projeto "Anel Agulha". O nome é meu (a ponta do anel faz um olho de agulha, e a faixa enrolada lembra a linha); confirmar com ela ou trocar. Sem link do Instagram, porque ainda não temos os links dos reels (Df5gnsRsSON e Df5gdOGsbd6 não baixam sem login). Em 25/11 o título do card foi reduzido para caber inteiro.
 
 ## Ainda sem resposta clara
 
-- **Cartela de Programas (24/11):** cada programa é uma amostra de cor com o nível do currículo escrito no rótulo. Confirmar se ela quer os níveis à mostra, porque o InDesign aparece como básico.
-
-- **Varal no lugar da grade** e **manequim com saia de tule** (que lembra um tutu): ela não respondeu.
+Nada no momento.

@@ -5,6 +5,8 @@ import { html, secao, tags } from './pagina.mjs';
 test('título e rodapé com o nome completo', () => {
   assert.match(html, /<title>Michelle Fracaro — Portfólio de moda<\/title>/);
   assert.match(html, /© 2026 Michelle Fracaro/);
+  // crédito discreto do desenvolvedor, combinado com ela: só o nome vira link
+  assert.match(html, /<span>Site por <a class="credito" href="https:\/\/www\.linkedin\.com\/in\/lucasleria"/);
 });
 
 test('Sobre usa o autorretrato e a formação real', () => {
@@ -19,7 +21,23 @@ test('Contato aponta para o Instagram real', () => {
   assert.match(s, /href="https:\/\/www\.instagram\.com\/michelle_fracaro\/"/);
   assert.match(s, />@michelle_fracaro</);
   assert.match(s, />São Paulo</);
-  assert.match(s, /href="mailto:moraisfracaro@gmail\.com"/);
+  // a foto é o mesmo retrato do ícone da aba, com a cidade logo abaixo
+  assert.deepEqual(tags('img', s).map(i => i.src), ['assets/img/contato-michelle.webp']);
+  assert.ok(s.indexOf('contato-michelle.webp') < s.indexOf('>São Paulo<'));
+  assert.match(s, /href="mailto:moraisfracaro@gmail\.com\?subject=/);
+});
+
+test('Contato são quatro botões que abrem a conversa, sem formulário', () => {
+  const s = secao('contato');
+  assert.doesNotMatch(html, /<form\b|<input\b|<textarea\b/);
+  const [wa, mail, insta, linkedin, ...resto] = tags('a', s).map(a => a.href.replaceAll('&amp;', '&'));
+  assert.equal(resto.length, 0);
+  assert.equal(new URL(wa).searchParams.get('text'), 'Olá, Michelle! Vi seu portfólio e gostaria de conversar com você.');
+  const m = new URL(mail);
+  assert.equal(m.searchParams.get('subject'), 'Contato pelo portfólio');
+  assert.match(m.searchParams.get('body'), /^Olá, Michelle!\n\nVi seu portfólio/);
+  assert.equal(insta, 'https://www.instagram.com/michelle_fracaro/');
+  assert.equal(linkedin, 'https://www.linkedin.com/in/michelle-de-morais-fracaro-115aab20b/');
 });
 
 test('sem balé: ela é apresentada como designer de moda', () => {

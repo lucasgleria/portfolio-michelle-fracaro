@@ -1,8 +1,9 @@
-// Confere um endereço publicado: página aberta sem login, prévia com noindex, mídias no ar e arquivos internos fora.
+// Confere um endereço publicado: página aberta sem login, sem noindex na versão final, mídias e páginas legais no ar e arquivos internos fora.
 // Uso: node scripts/verificar-deploy.mjs https://portfolio-michelle-fracaro.vercel.app
 import { pathToFileURL } from 'node:url';
 
 const TIPOS = { webp: 'image/webp', mp4: 'video/mp4', jpg: 'image/jpeg' };
+const LEGAIS = ['termos.html', 'privacidade.html'];
 const INTERNOS = ['docs/conteudo-a-confirmar.md', 'CLAUDE.md', 'tests/pagina.mjs', 'README.md', 'vercel.json'];
 
 export async function verificar(base, buscar = fetch) {
@@ -42,6 +43,13 @@ export async function verificar(base, buscar = fetch) {
     const tipo = r.headers.get('content-type') ?? '';
     if (r.status !== 200) falhas.push(`${m}: status ${r.status}, esperado 200`);
     else if (TIPOS[m.split('.').pop()] && !tipo.startsWith(TIPOS[m.split('.').pop()])) falhas.push(`${m}: content-type "${tipo}"`);
+  }
+
+  for (const p of LEGAIS) {
+    const r = await pedir(p);
+    if (!r) continue;
+    if (r.status !== 200) falhas.push(`${p}: status ${r.status}, esperado 200`);
+    else if (!(r.headers.get('content-type') ?? '').startsWith('text/html')) falhas.push(`${p}: não veio como página`);
   }
 
   for (const c of INTERNOS) {

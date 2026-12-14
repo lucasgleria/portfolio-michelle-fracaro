@@ -16,7 +16,7 @@ node --test "tests/*.test.mjs"
 
 Push na `main` → a Vercel roda os testes e publica. Se um teste falhar, nada muda no ar.
 
-Só `index.html` e `assets/` são publicados (veja `vercel.json`).
+Só `index.html`, `termos.html`, `privacidade.html` e `assets/` são publicados (veja `vercel.json`).
 
 No projeto da Vercel, a versão do Node precisa ser 22 ou mais nova (Settings → Build and Deployment → Node.js Version).
 
